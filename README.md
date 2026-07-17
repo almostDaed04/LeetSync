@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <strong>Developed by <a href="https://github.com/almostDaed04">Shashank</a></strong>
+</p>
+
+<p align="center">
   <strong>The only Chrome extension that can sync your complete LeetCode history while preserving your original solve dates on GitHub.</strong>
 </p>
 
@@ -232,11 +236,11 @@ Once setup is complete, you don't need to manually trigger synchronization.
 
 ## 📁 Extension File Hierarchy
 
-*   [`manifest.json`](file:///home/shashank/Desktop/lc-github-sync-extension/lc-github-sync/manifest.json): Extension configuration, declarations, script mappings, and domain permissions.
-*   [`popup.html`](file:///home/shashank/Desktop/lc-github-sync-extension/lc-github-sync/popup.html) / [`popup.css`](file:///home/shashank/Desktop/lc-github-sync-extension/lc-github-sync/popup.css): A glassmorphic dashboard UI with configuration fields, real-time input validators, and animated progress tracking.
-*   [`popup.js`](file:///home/shashank/Desktop/lc-github-sync-extension/lc-github-sync/popup.js): Logic for saving settings, fetching live progress logs, and calling validator endpoints.
-*   [`content.js`](file:///home/shashank/Desktop/lc-github-sync-extension/lc-github-sync/content.js): Content script executed in `leetcode.com` origin. Acts as an API bridge utilizing user session cookies, and intercepts submissions.
-*   [`background.js`](file:///home/shashank/Desktop/lc-github-sync-extension/lc-github-sync/background.js): The central service worker. Coordinates paginated history extraction, builds sequential Git trees, backdates commit headers, and throttles API request loops.
+*   [`manifest.json`](manifest.json): Extension configuration, declarations, script mappings, and domain permissions.
+*   [`popup.html`](popup.html) / [`popup.css`](popup.css): A glassmorphic dashboard UI with configuration fields, real-time input validators, and animated progress tracking.
+*   [`popup.js`](popup.js): Logic for saving settings, fetching live progress logs, and calling validator endpoints.
+*   [`content.js`](content.js): Content script executed in `leetcode.com` origin. Acts as an API bridge utilizing user session cookies, and intercepts submissions.
+*   [`background.js`](background.js): The central service worker. Coordinates paginated history extraction, builds sequential Git trees, backdates commit headers, and throttles API request loops.
 
 ---
 
