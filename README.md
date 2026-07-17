@@ -236,31 +236,6 @@ Once setup is complete, you don't need to manually trigger synchronization.
 
 ---
 
-## 🖥️ Telemetry Backend & Admin Dashboard
-
-LeetSync includes an optional, light-weight Node.js Express server to record usage telemetry. This tracks sync events, usernames, and repositories to show you who is using your extension in real-time.
-
-### Features
-- **Usage Metrics:** Captures unique user accounts, total sync events, and problem counts.
-- **SQLite Storage:** Light-weight database requiring zero manual server configurations.
-- **Glassmorphic UI Dashboard:** Real-time table updates, multi-column logs search, and external links directly to users' GitHub repos.
-
-### Setup & Run
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Install package dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the telemetry server:
-   ```bash
-   npm start
-   ```
-4. Access the dashboard at [http://localhost:3000](http://localhost:3000).
-
----
 
 ## 💡 Troubleshooting & Notes
 
