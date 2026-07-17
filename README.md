@@ -15,6 +15,10 @@
   <img src="https://img.shields.io/badge/GraphQL-LeetCode-orange?style=for-the-badge&logo=graphql&logoColor=white" alt="LeetCode GraphQL" />
 </p>
 
+<p align="center">
+  <strong>⭐ If LeetSync helps you keep track of your LeetCode journey, please consider starring the repository to support its development! ⭐</strong>
+</p>
+
 ---
 
 ## 📸 Visuals & Screenshots
@@ -243,3 +247,9 @@ Once setup is complete, you don't need to manually trigger synchronization.
 *   **Empty Repositories:** If you sync to a brand-new repository with no files/commits, LeetSync automatically initializes it with a default repository `README.md` first. (The lower-level Git Data API requires at least one commit to exist to reference a branch tip).
 *   **Reset History:** If you change your repository path format or want to force LeetSync to re-upload all code solutions, click **Reset** in the extension popup. This clears your local sync history cache so the next bulk sync pushes all solutions again.
 *   **Tab Origin Warning:** Because the extension utilizes browser cookie isolation, **a tab containing `leetcode.com` must remain open and logged in** during the sync process.
+
+---
+
+<p align="center">
+  Made with ❤️. If you found this project helpful, please consider giving it a ⭐!
+</p>
