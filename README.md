@@ -1,12 +1,12 @@
-# 🚀 LeetSync
+# 🚀 LeetVault
 ### Automatically sync your LeetCode submissions to GitHub with original solve dates
 
 <p align="center">
-  <img src="icons/icon128.png" alt="LeetSync Logo" width="80" height="80" />
+  <img src="icons/icon128.png" alt="LeetVault Logo" width="80" height="80" />
 </p>
 
 <p align="center">
-  <strong>Developed by <a href="https://github.com/almostDaed04">Shashank</a></strong>
+  <strong>An independent project, built from scratch by <a href="https://github.com/almostDaed04">Shashank</a></strong>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <strong>⭐ If LeetSync helps you keep track of your LeetCode journey, please consider starring the repository to support its development! ⭐</strong>
+  <strong>⭐ If LeetVault helps you keep track of your LeetCode journey, please consider starring the repository to support its development! ⭐</strong>
 </p>
 
 ---
@@ -28,16 +28,16 @@
 ## 📸 Visuals & Screenshots
 
 ### Extension Settings & Live Synchronization
-![LeetSync Popup UI](assets/popup_ui.png)
+![LeetVault Popup UI](assets/popup_ui.png)
 
 ### Reconstructed GitHub Contribution Graph
 ![GitHub Contribution Graph](assets/contribution_graph.png)
 
 ---
 
-## ❓ Why LeetSync?
+## ❓ Why LeetVault?
 
-Many existing solutions only upload future submissions or create commits using the current date. LeetSync reconstructs your entire solving history by:
+Many existing solutions only upload future submissions or create commits using the current date. LeetVault reconstructs your entire solving history by:
 
 *   **Fetching every accepted submission** from the very beginning.
 *   **Keeping only the newest accepted solution** per problem to keep your repo neat.
@@ -47,7 +47,7 @@ Many existing solutions only upload future submissions or create commits using t
 
 ## 📊 Feature Comparison
 
-| Feature | LeetSync | Other Extensions |
+| Feature | LeetVault | Other Extensions |
 | :--- | :---: | :---: |
 | **Complete Historical Sync** | ✅ | ⚠️ Partial |
 | **Original Solve-Date Commits** | ✅ | ❌ |
@@ -88,7 +88,7 @@ Many existing solutions only upload future submissions or create commits using t
 
 ## 🔤 Supported Languages
 
-LeetSync automatically detects the language and writes the file with the correct extension. Supported languages include:
+LeetVault automatically detects the language and writes the file with the correct extension. Supported languages include:
 *   C++ (`.cpp`)
 *   Java (`.java`)
 *   Python & Python3 (`.py`)
@@ -197,7 +197,7 @@ Each solution folder contains a clean Markdown file with details:
      * Scopes: Select the `repo` scope.
 
 ### 3. Configure the Extension Popup
-1. Click the **LeetSync** puzzle icon in your Chrome toolbar.
+1. Click the **LeetVault** puzzle icon in your Chrome toolbar.
 2. Fill in the configuration details:
    * **Personal Access Token:** Paste your generated GitHub token.
    * **Owner:** Your GitHub username (or organization name).
@@ -213,7 +213,7 @@ Each solution folder contains a clean Markdown file with details:
 
 ### Method A: Bulk Historical Sync
 1. Open a browser tab, navigate to `https://leetcode.com`, and ensure you are **logged in**.
-2. Open the **LeetSync** extension popup.
+2. Open the **LeetVault** extension popup.
 3. Click **Sync All Submissions**.
 4. You will see a live progress bar. You can safely close the popup; the synchronization process runs entirely in the background service worker. Reopening the popup will restore the active progress indicators.
 
@@ -234,7 +234,7 @@ Once setup is complete, you don't need to manually trigger synchronization.
 | **Repository** | *Required* | The target repository name. |
 | **Branch** | `main` | The target branch. Will be auto-bootstrapped if empty. |
 | **Path Template** | `solutions/{slug}` | The directory path template where `{slug}` represents the LeetCode URL slug. |
-| **Only sync Accepted** | `Checked` | When unchecked, LeetSync will copy your latest solution of any status (e.g., Wrong Answer, Time Limit Exceeded). |
+| **Only sync Accepted** | `Checked` | When unchecked, LeetVault will copy your latest solution of any status (e.g., Wrong Answer, Time Limit Exceeded). |
 
 ---
 
@@ -252,10 +252,18 @@ Once setup is complete, you don't need to manually trigger synchronization.
 
 ## 💡 Troubleshooting & Notes
 
-*   **Rate Limiting / Sleep Throttling:** LeetSync includes an intentional built-in throttle delay between commits (~0.4s) to ensure it stays well within GitHub API's abuse rate limits.
-*   **Empty Repositories:** If you sync to a brand-new repository with no files/commits, LeetSync automatically initializes it with a default repository `README.md` first. (The lower-level Git Data API requires at least one commit to exist to reference a branch tip).
-*   **Reset History:** If you change your repository path format or want to force LeetSync to re-upload all code solutions, click **Reset** in the extension popup. This clears your local sync history cache so the next bulk sync pushes all solutions again.
+*   **Rate Limiting / Sleep Throttling:** LeetVault includes an intentional built-in throttle delay between commits (~0.4s) to ensure it stays well within GitHub API's abuse rate limits.
+*   **Empty Repositories:** If you sync to a brand-new repository with no files/commits, LeetVault automatically initializes it with a default repository `README.md` first. (The lower-level Git Data API requires at least one commit to exist to reference a branch tip).
+*   **Reset History:** If you change your repository path format or want to force LeetVault to re-upload all code solutions, click **Reset** in the extension popup. This clears your local sync history cache so the next bulk sync pushes all solutions again.
 *   **Tab Origin Warning:** Because the extension utilizes browser cookie isolation, **a tab containing `leetcode.com` must remain open and logged in** during the sync process.
+
+---
+
+## 👨‍💻 About This Project
+
+LeetVault is a **100% independent, solo project** — designed, architected, and built from scratch by [Shashank](https://github.com/almostDaed04). No boilerplates, no starter templates, no team. Every line of code — from the low-level GitHub Git Data API integration to the real-time submission interceptor and the backdated commit chaining logic — was written independently.
+
+This project was born out of a personal frustration: existing tools either didn't sync historical submissions or didn't preserve original solve dates on GitHub. LeetVault solves both problems.
 
 ---
 

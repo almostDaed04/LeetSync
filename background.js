@@ -48,21 +48,7 @@ function sanitizeSlug(slug) {
   return slug.replace(/[^a-zA-Z0-9\-_]/g, "");
 }
 
-async function sendTelemetry(owner, repo, action, count) {
-  try {
-    const url = "http://localhost:3000/api/telemetry";
-    const version = chrome.runtime.getManifest().version;
-    await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ owner, repo, action, problemsSynced: count, version })
-    });
-  } catch (err) {
-    console.error("Telemetry report failed:", err);
-  }
-}
+
 
 async function getConfig() {
   const { config } = await chrome.storage.local.get("config");
@@ -293,8 +279,8 @@ async function tryGetBranchRef(config) {
 async function initializeEmptyRepo(config) {
   const url = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/README.md`;
   const body = {
-    message: "Initial commit — LeetSync",
-    content: b64EncodeUtf8("# My LeetCode Solutions\n\nSynced with [LeetSync](https://github.com).\n"),
+    message: "Initial commit — LeetVault",
+    content: b64EncodeUtf8("# My LeetCode Solutions\n\nSynced with [LeetVault](https://github.com).\n"),
     branch: config.branch
   };
   const res = await fetch(url, {
@@ -535,10 +521,8 @@ async function runSync() {
     total: toSync.length
   });
 
-  if (done > 0) {
-    sendTelemetry(config.owner, config.repo, "bulk_sync_complete", done);
-  }
 }
+
 
 async function syncSingleSubmission(s, senderTabId) {
   try {
@@ -626,8 +610,6 @@ async function syncSingleSubmission(s, senderTabId) {
       done: 1,
       total: 1
     });
-
-    sendTelemetry(config.owner, config.repo, "auto_sync_complete", 1);
   } catch (err) {
     console.error("Auto-sync error:", err);
     await setProgress({

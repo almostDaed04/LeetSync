@@ -1,7 +1,7 @@
 {
-  "name": "leetsync-backend",
+  "name": "leetvault-backend",
   "version": "1.0.0",
-  "description": "Telemetry and usage tracking server for LeetSync",
+  "description": "Telemetry and usage tracking server for LeetVault",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

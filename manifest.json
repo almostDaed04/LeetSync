@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "LeetSync — LeetCode → GitHub",
+  "name": "LeetVault — LeetCode → GitHub",
   "version": "1.0.0",
   "description": "Syncs your entire LeetCode submission history (old and new) to a GitHub repository.",
   "permissions": ["storage", "tabs", "webRequest"],
@@ -20,7 +20,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "LeetSync — LeetCode → GitHub",
+    "default_title": "LeetVault — LeetCode → GitHub",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

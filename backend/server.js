@@ -93,5 +93,5 @@ app.get('/api/logs', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`LeetSync telemetry server listening on http://localhost:${PORT}`);
+  console.log(`LeetVault telemetry server listening on http://localhost:${PORT}`);
 });
