@@ -30,7 +30,7 @@
   "content_scripts": [
     {
       "matches": ["https://leetcode.com/*"],
-      "js": ["content.js"],
+      "js": ["content.js", "animation.js"],
       "run_at": "document_idle"
     }
   ]

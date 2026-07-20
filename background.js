@@ -659,4 +659,17 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ ok: true });
     return true;
   }
+  // Relay animation trigger back to the sender tab so animation.js can pick it up
+  if (message.type === "SHOW_SUBMISSION_ANIMATION") {
+    const tabId = sender.tab ? sender.tab.id : null;
+    if (tabId) {
+      chrome.tabs.sendMessage(tabId, {
+        type: "SHOW_SUBMISSION_ANIMATION",
+        result: message.result,
+        statusDisplay: message.statusDisplay
+      }).catch(() => {}); // ignore if tab is gone
+    }
+    sendResponse({ ok: true });
+    return true;
+  }
 });

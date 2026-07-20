@@ -184,10 +184,22 @@ async function getLatestSubmission() {
 }
 
 async function startAutoSyncPolling() {
-  if (pollInterval) return; // already polling
+  // Cancel any existing poll (e.g. double-submit)
+  if (pollInterval) {
+    clearInterval(pollInterval);
+    pollInterval = null;
+  }
+
+  // Fallback: if lastSeenSubmissionId is still null, try to load it right now
+  if (!lastSeenSubmissionId) {
+    const latest = await getLatestSubmission();
+    if (latest && latest.id) {
+      lastSeenSubmissionId = String(latest.id);
+    }
+  }
 
   let attempts = 0;
-  const maxAttempts = 15; // 45 seconds max
+  const maxAttempts = 50; // ~30 seconds at 600ms per poll
 
   pollInterval = setInterval(async () => {
     attempts++;
@@ -198,50 +210,85 @@ async function startAutoSyncPolling() {
     }
 
     const latest = await getLatestSubmission();
-    if (latest && String(latest.id) !== String(lastSeenSubmissionId)) {
-      // Check if it's finished judging
-      const isJudging = latest.status_display === "Pending" || latest.status_display === "Judging";
-      if (!isJudging) {
-        clearInterval(pollInterval);
-        pollInterval = null;
-        lastSeenSubmissionId = latest.id;
+    if (!latest || !latest.id) return; // Safely ignore temporary network/rate-limiting errors
 
-        // Send to background script to sync this specific submission
+    const latestId = String(latest.id);
+
+    // If lastSeenSubmissionId is still null (e.g., first submission ever),
+    // set it to the current ID and return to avoid false triggering.
+    if (!lastSeenSubmissionId) {
+      lastSeenSubmissionId = latestId;
+      return;
+    }
+
+    // Skip if it is the same submission we already saw
+    if (latestId === lastSeenSubmissionId) return;
+
+    // A new submission appeared — wait until judging is fully complete.
+    const status = latest.status_display || "";
+    const isJudging =
+      status === "Pending" ||
+      status === "Judging" ||
+      status === "Running" ||
+      status === ""        ||
+      /^\d+$/.test(status); // numeric intermediate codes
+
+    if (!isJudging) {
+      clearInterval(pollInterval);
+      pollInterval = null;
+      lastSeenSubmissionId = latestId; // Update baseline to the new submission ID
+
+      const isAccepted = status === "Accepted";
+
+      // Show full-screen animation on this tab
+      chrome.runtime.sendMessage({
+        type: "SHOW_SUBMISSION_ANIMATION",
+        result: isAccepted ? "success" : "error",
+        statusDisplay: status
+      });
+
+      // Sync to GitHub only for accepted submissions
+      if (isAccepted) {
         chrome.runtime.sendMessage({
           type: "SYNC_SUBMISSION",
           submission: latest
         });
       }
     }
-  }, 3000);
+  }, 600);
+}
+
+function onSubmitDetected() {
+  // Give LeetCode a tiny 300ms window to process, then start polling
+  setTimeout(startAutoSyncPolling, 300);
 }
 
 function initAutoSyncListener() {
   // Set initial baseline
   getLatestSubmission().then(latest => {
-    if (latest) lastSeenSubmissionId = latest.id;
+    if (latest && latest.id) lastSeenSubmissionId = String(latest.id);
   });
 
   // Listen for click on submit button
   document.addEventListener("click", (e) => {
     const target = e.target;
     if (!target) return;
-    
-    const isSubmitBtn = 
+
+    const isSubmitBtn =
       target.matches('button[data-e2e-locator="console-submit-btn"]') ||
       target.closest('button[data-e2e-locator="console-submit-btn"]') ||
       (target.tagName === "BUTTON" && target.textContent.trim() === "Submit") ||
       (target.closest("button") && target.closest("button").textContent.trim() === "Submit");
 
     if (isSubmitBtn) {
-      setTimeout(startAutoSyncPolling, 4000);
+      onSubmitDetected();
     }
   });
 
   // Listen for Ctrl+Enter or Cmd+Enter keypress
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-      setTimeout(startAutoSyncPolling, 4000);
+      onSubmitDetected();
     }
   });
 }
@@ -252,3 +299,4 @@ if (document.readyState === "loading") {
 } else {
   initAutoSyncListener();
 }
+

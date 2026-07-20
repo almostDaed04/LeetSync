@@ -60,6 +60,10 @@ Many existing solutions only upload future submissions or create commits using t
 ## 🌟 Key Features
 
 *   **📅 Original Solve-Date Commits (Green Contribution Squares):** Uses GitHub's low-level Git Data API to write commits with the **original LeetCode solve date**, ensuring your GitHub contribution graph accurately reflects when you actually solved the problems.
+*   **✨ Visual Submission Animations:** Experience gamified full-screen celebrations upon code evaluation:
+    *   **Accepted 🎉:** A full-screen celebration triggering ribbon cannons that fire cascading streamers from both bottom corners and the center, alongside a shimmering confirmation badge.
+    *   **Errors ❌:** A themed red glitch overlay showing the specific error type (Wrong Answer 💀, Time Limit Exceeded ⏰, Memory Limit Exceeded 💾, etc.) to prompt debugging.
+    *   Both animations automatically fade out cleanly after exactly **2.5 seconds**.
 *   **🔄 Complete Historical Sync:** Pages through your entire historical submission log—not just your future submissions.
 *   **⚡ Real-Time Auto-Sync:** Intercepts editor submit clicks (`Ctrl/Cmd + Enter` or clicking **Submit**) on `leetcode.com`, polls for the judge result, and automatically pushes your newly accepted solves in the background.
 *   **🔒 Secure & Zero-Credential for LeetCode:** Runs within your browser session on the `leetcode.com` origin. Your cookies are attached automatically, meaning **no LeetCode username/password/cookie tokens need to be saved or configured inside the extension**.
@@ -240,6 +244,7 @@ Once setup is complete, you don't need to manually trigger synchronization.
 *   [`popup.html`](popup.html) / [`popup.css`](popup.css): A glassmorphic dashboard UI with configuration fields, real-time input validators, and animated progress tracking.
 *   [`popup.js`](popup.js): Logic for saving settings, fetching live progress logs, and calling validator endpoints.
 *   [`content.js`](content.js): Content script executed in `leetcode.com` origin. Acts as an API bridge utilizing user session cookies, and intercepts submissions.
+*   [`animation.js`](animation.js): Handles rendering the full-screen canvas overlays, firing the ribbon cannons, and displaying the status pill banners dynamically.
 *   [`background.js`](background.js): The central service worker. Coordinates paginated history extraction, builds sequential Git trees, backdates commit headers, and throttles API request loops.
 
 ---
